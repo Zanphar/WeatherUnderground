@@ -209,13 +209,6 @@ manifests and the Homebrew formula match them.
 Found a bug or made a fix? Open an issue or a pull request at
 <https://github.com/Zanphar/WeatherUnderground/issues>.
 
-Package files for package managers are in `packaging/`:
-
-- `packaging/winget/`: WinGet manifests for `Zanphar.WeatherUnderground`,
-  ready for a pull request to the WinGet repository.
-- `packaging/homebrew/weatherunderground.rb`: a Homebrew formula for a tap.
-- `packaging/linux/`: the Debian control and desktop files used for the `.deb`.
-
 The macOS build is universal when you pass
 `-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"` (the pipeline does this).
 
