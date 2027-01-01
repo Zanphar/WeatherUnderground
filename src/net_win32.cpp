@@ -3,6 +3,9 @@
 // WinHTTP + shell helpers for Windows. Uses only the Windows SDK.
 #include "http.h"
 
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <windows.h>
 #include <winhttp.h>
 #include <shlobj.h>
@@ -18,6 +21,14 @@ std::wstring widen(const std::string& utf8) {
     int n = MultiByteToWideChar(CP_UTF8, 0, utf8.c_str(), static_cast<int>(utf8.size()), nullptr, 0);
     std::wstring out(static_cast<std::size_t>(n), L'\0');
     MultiByteToWideChar(CP_UTF8, 0, utf8.c_str(), static_cast<int>(utf8.size()), out.data(), n);
+    return out;
+}
+
+std::string narrow(const std::wstring& wide) {
+    if (wide.empty()) return std::string();
+    int n = WideCharToMultiByte(CP_UTF8, 0, wide.c_str(), static_cast<int>(wide.size()), nullptr, 0, nullptr, nullptr);
+    std::string out(static_cast<std::size_t>(n), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, wide.c_str(), static_cast<int>(wide.size()), out.data(), n, nullptr, nullptr);
     return out;
 }
 
@@ -62,7 +73,7 @@ HttpResult http_get(const std::string& url) {
 
     HINTERNET connect = WinHttpConnect(session, host.c_str(), port, 0);
     if (!connect) {
-        result.error = "Could not connect to " + std::string(host.begin(), host.end()) + ".";
+        result.error = "Could not connect to " + narrow(host) + ".";
         WinHttpCloseHandle(session);
         return result;
     }
