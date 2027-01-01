@@ -8,7 +8,7 @@ class Weatherunderground < Formula
 
   on_macos do
     url "https://github.com/Zanphar/WeatherUnderground/releases/download/v1.1.0/WeatherUnderground-macos.zip"
-    sha256 "0ee9ecb058de255b7aa106ffb6e242de604bdffe4b0408f4fa12dcd2e1525625"
+    sha256 "a8347c0cf17831259beebb50e773e4c9ddfac54a01f9c498aba6816b82f1e57f"
 
     def install
       prefix.install "WeatherUnderground.app"
@@ -23,7 +23,7 @@ class Weatherunderground < Formula
 
   on_linux do
     url "https://github.com/Zanphar/WeatherUnderground/releases/download/v1.1.0/WeatherUnderground-linux.tar.gz"
-    sha256 "928805c41450bc78bf18b2afd2178f8630b0854d4130ce38390f7ea1becf98c9"
+    sha256 "b1c77920a5883c61704cf694b8b8f92d676017f2726863d3ecbee74a5652428c"
 
     def install
       bin.install "WeatherUnderground" => "weatherunderground"
