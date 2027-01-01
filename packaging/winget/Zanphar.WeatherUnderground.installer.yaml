@@ -8,6 +8,6 @@ NestedInstallerFiles:
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/Zanphar/WeatherUnderground/releases/download/v1.1.0/WeatherUnderground-windows.zip
-    InstallerSha256: 477EFA3ACA652725667A0783CA77838112BA233DA5F098584FBB357EFF610CEE
+    InstallerSha256: AAE6FE28B9E99C2E1EF1B99734FCF3513C59D1A9F8C5065B4F317F3F630CB22E
 ManifestType: installer
 ManifestVersion: 1.6.0
