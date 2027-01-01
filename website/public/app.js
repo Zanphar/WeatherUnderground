@@ -507,7 +507,7 @@
       .catch(function () {
         if (seq !== state.suggestSeq) return;
         var list = $("suggest");
-        list.innerHTML = '<li class="smsg" role="option">Search is not available. Check your connection.</li>';
+        list.innerHTML = '<li class="smsg" role="option">Search is not available. Try again.</li>';
         list.hidden = false;
         list._locations = [];
       });
@@ -555,7 +555,7 @@
           toast((payload && payload.error) || "No place found.");
         }
       })
-      .catch(function () { toast("Search is not available. Check your connection."); });
+      .catch(function () { toast("Search is not available. Try again."); });
   }
 
   // ---- Wiring -------------------------------------------------------------
@@ -636,7 +636,7 @@
   function startDefault() {
     // No stored place yet: open New York City, like the desktop app.
     fetch("/api/search?q=" + encodeURIComponent("New York City"), { headers: { "Accept": "application/json" } })
-      .then(function (res) { return res.json(); })
+      .then(function (res) { return res.json().catch(function () { return { ok: false, error: "The weather service returned an unreadable reply. Try again." }; }); })
       .then(function (payload) {
         if (payload && payload.ok && payload.locations && payload.locations.length) {
           loadPlace(payload.locations[0], false);
@@ -644,10 +644,24 @@
           showError((payload && payload.error) || "The weather service is not available.");
         }
       })
-      .catch(function () { showError("Could not reach the weather service. Check your connection and try again."); });
+      .catch(function () { showError("Could not reach the weather service. Try again."); });
+  }
+
+  function showFileNotice() {
+    $("errortext").textContent = "This page was opened from a file on this computer. The web app needs the website server for live weather. Open the hosted web app instead.";
+    $("error").hidden = false;
+    $("loading").hidden = true;
+    $("dash").hidden = true;
+    $("banner").hidden = true;
+    $("retry").hidden = true;
+    $("hostedlink").hidden = false;
   }
 
   function init() {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
+      showFileNotice();
+      return;
+    }
     wire();
     loadPlaces();
     loadInterval();
