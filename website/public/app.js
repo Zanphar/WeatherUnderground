@@ -2,6 +2,12 @@
 (function () {
   "use strict";
 
+  // When the page is opened from a file on this computer, it cannot reach
+  // /api on the same origin. Call the hosted site instead.
+  var API_ORIGIN = (window.location.protocol === "http:" || window.location.protocol === "https:")
+    ? ""
+    : "https://weatherunderground-ni2iyv.freebuff.site";
+
   var MAX_PLACES = 8;
   var STORE_PLACE = "wu.place";
   var STORE_PLACES = "wu.places";
@@ -299,7 +305,7 @@
     q.set("countryCode", place.countryCode || "");
     q.set("lat", String(place.latitude || 0));
     q.set("lon", String(place.longitude || 0));
-    return "/api/weather?" + q.toString();
+    return API_ORIGIN + "/api/weather?" + q.toString();
   }
 
   function loadPlace(place, background) {
@@ -491,7 +497,7 @@
 
   function searchSuggestions(query) {
     var seq = ++state.suggestSeq;
-    fetch("/api/search?q=" + encodeURIComponent(query), { headers: { "Accept": "application/json" } })
+    fetch(API_ORIGIN + "/api/search?q=" + encodeURIComponent(query), { headers: { "Accept": "application/json" } })
       .then(function (res) { return res.json().catch(function () { return { ok: false, error: "Search failed." }; }); })
       .then(function (payload) {
         if (seq !== state.suggestSeq) return;
@@ -544,7 +550,7 @@
     var q = $("search").value.trim();
     if (!q) return;
     // Search, then load the best match.
-    fetch("/api/search?q=" + encodeURIComponent(q), { headers: { "Accept": "application/json" } })
+    fetch(API_ORIGIN + "/api/search?q=" + encodeURIComponent(q), { headers: { "Accept": "application/json" } })
       .then(function (res) { return res.json().catch(function () { return { ok: false, error: "Search failed." }; }); })
       .then(function (payload) {
         if (payload && payload.ok && payload.locations && payload.locations.length) {
@@ -635,7 +641,7 @@
 
   function startDefault() {
     // No stored place yet: open New York City, like the desktop app.
-    fetch("/api/search?q=" + encodeURIComponent("New York City"), { headers: { "Accept": "application/json" } })
+    fetch(API_ORIGIN + "/api/search?q=" + encodeURIComponent("New York City"), { headers: { "Accept": "application/json" } })
       .then(function (res) { return res.json().catch(function () { return { ok: false, error: "The weather service returned an unreadable reply. Try again." }; }); })
       .then(function (payload) {
         if (payload && payload.ok && payload.locations && payload.locations.length) {
@@ -647,21 +653,7 @@
       .catch(function () { showError("Could not reach the weather service. Try again."); });
   }
 
-  function showFileNotice() {
-    $("errortext").textContent = "This page was opened from a file on this computer. The web app needs the website server for live weather. Open the hosted web app instead.";
-    $("error").hidden = false;
-    $("loading").hidden = true;
-    $("dash").hidden = true;
-    $("banner").hidden = true;
-    $("retry").hidden = true;
-    $("hostedlink").hidden = false;
-  }
-
   function init() {
-    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
-      showFileNotice();
-      return;
-    }
     wire();
     loadPlaces();
     loadInterval();
