@@ -44,7 +44,7 @@ archive is built with MSVC and links the runtime statically, so it needs no
 extra DLLs.
 
 Ready-made archives are attached to each tagged release on the GitHub releases
-page. Copies of the 1.1.0 files are also in `bin/` and on the download page:
+page. Copies of the 1.1.0 files are also in `bin/`:
 
 - `WeatherUnderground-windows.zip`: `WeatherUnderground.exe`, `WeatherParseTests.exe` and `WeatherLiveCheck.exe` (x64, no DLLs needed).
 - `WeatherUnderground-linux.tar.gz`: `WeatherUnderground`, `WeatherParseTests`, and `WeatherLiveCheck`.
@@ -53,8 +53,8 @@ page. Copies of the 1.1.0 files are also in `bin/` and on the download page:
 
 Extract an archive to any folder you like and run the program from there.
 
-See also `CHANGES.md` for the change list. The public website, with the same
-downloads, is in the `website/` folder and at
+See also `CHANGES.md` for the change list. The public website is in the
+`website/` folder and at
 <https://weatherunderground-ni2iyv.freebuff.site>. The source is on GitHub at
 <https://github.com/Zanphar/WeatherUnderground>, with tagged releases that
 carry the archives and the `.deb`.
@@ -202,9 +202,8 @@ they do, update the URLs in `src/weather_api.cpp`.
 
 GitHub Actions (`.github/workflows/build.yml`) builds and tests Windows,
 Linux and macOS on every push. On a tag such as `v1.1.0` it creates a GitHub
-release with the three archives and the `.deb`. Those release files are the
-same files as the website downloads, and the SHA-256 values in the WinGet
-manifests and the Homebrew formula match them.
+release with the three archives and the `.deb`. The SHA-256 values in the
+WinGet manifests and the Homebrew formula match those release files.
 
 Found a bug or made a fix? Open an issue or a pull request at
 <https://github.com/Zanphar/WeatherUnderground/issues>.
@@ -266,7 +265,7 @@ runs there too, and needs network access.
 
 - **Pipeline 1.1.0:** the GitHub Actions run for tag `v1.1.0` passed all four
   jobs (`windows`, `linux`, `macos`, `release`). The four release assets have
-  the same sizes and SHA-256 values as the website downloads, the WinGet
+  the same sizes and SHA-256 values as the copies in `bin/`, the WinGet
   installer manifest and the Homebrew formula.
 - **Version 1.1.0:** built and tested on all three systems. Windows 11
   (MinGW-w64 g++ 16): build OK, `WeatherParseTests` 81/81, `WeatherLiveCheck`

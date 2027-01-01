@@ -20,7 +20,6 @@
       Menu
     </button>
     <nav id="site-nav">
-      <a href="#downloads">Downloads</a>
       <a href="#features">Features</a>
       <a href="#screens">Screenshots</a>
       <a href="#faq">FAQ</a>
@@ -46,7 +45,7 @@
           extra frameworks and no runtime files.
         </p>
         <div class="cta">
-          <a class="btn primary" href="#downloads">Download for your system</a>
+          <a class="btn primary" href="https://github.com/Zanphar/WeatherUnderground/releases">Releases on GitHub</a>
           <a class="btn ghost" href="changes">What's new in 1.1.0</a>
         </div>
       </div>
@@ -127,64 +126,7 @@
 
   <section id="downloads">
     <div class="wrap">
-      <h2>Downloads</h2>
-      <p class="sub">
-        Version 1.1.0, ready-made archives, one per system. Extract an archive
-        to any folder you like and run the program from there. Each archive
-        holds the app and the two test programs. No installer and no account
-        are needed.
-      </p>
-      <div class="downloads">
-
-        <div class="dl">
-          <div class="os">Windows</div>
-          <h3>Windows 10 / 11</h3>
-          <p class="req">64-bit (x64)</p>
-          <ul>
-            <li>WeatherUnderground.exe</li>
-            <li>WeatherParseTests.exe</li>
-            <li>WeatherLiveCheck.exe</li>
-          </ul>
-          <div class="meta">ZIP · 713 KB · no extra DLLs<br>SHA-256:<span class="hash">477efa3aca652725667a0783ca77838112ba233da5f098584fbb357eff610cee</span></div>
-          <a class="btn primary" href="downloads/WeatherUnderground-windows.zip" download>Download ZIP</a>
-        </div>
-
-        <div class="dl">
-          <div class="os">Linux</div>
-          <h3>Linux</h3>
-          <p class="req">64-bit (x64) · needs libX11 and libcurl</p>
-          <ul>
-            <li>tar.gz: WeatherUnderground</li>
-            <li>tar.gz: WeatherParseTests</li>
-            <li>tar.gz: WeatherLiveCheck</li>
-            <li>.deb: menu entry and icon</li>
-          </ul>
-          <div class="meta">tar.gz · 357 KB<br>SHA-256:<span class="hash">b5329d3ebfb5b08ac2f411b58df5047c37c17375f2b77432c5c1d0f7046394d8</span></div>
-          <a class="btn primary" href="downloads/WeatherUnderground-linux.tar.gz" download>Download tar.gz</a>
-          <a class="btn secondary" href="downloads/WeatherUnderground-linux.deb" download>.deb package · 308 KB</a>
-        </div>
-
-        <div class="dl">
-          <div class="os">macOS</div>
-          <h3>macOS</h3>
-          <p class="req">10.15 or newer · universal (Intel + Apple Silicon)</p>
-          <ul>
-            <li>WeatherUnderground.app</li>
-            <li>WeatherParseTests</li>
-            <li>WeatherLiveCheck</li>
-          </ul>
-          <div class="meta">ZIP · 1.1 MB<br>SHA-256:<span class="hash">c2226329a83381dd5da66a63ebd8f9e1968eabf7a8949b938351674c7801c7c3</span></div>
-          <a class="btn primary" href="downloads/WeatherUnderground-macos.zip" download>Download ZIP</a>
-        </div>
-
-      </div>
-      <p class="pkg">
-        Package files for package managers are in the repository under
-        <code>packaging/</code>: a WinGet manifest set for Windows, a Homebrew
-        formula for macOS and Linux, and the Debian control files for the
-        <code>.deb</code>. They are ready to submit to the WinGet repository
-        and a Homebrew tap.
-      </p>
+      <p class="sub">Ready-made archives for Windows, Linux and macOS in <code>bin/</code>.</p>
     </div>
   </section>
 
@@ -305,7 +247,7 @@ ctest -LE live --output-on-failure</pre>
           <li><strong>No tracking:</strong> the app has no account, no login, no analytics, no ads, no usage statistics and no crash reports. It sends no personal data.</li>
           <li><strong>Local files:</strong> settings stay on your computer: <code>last_location.txt</code>, <code>units.txt</code>, <code>window.txt</code>, <code>places.txt</code> and the offline cache <code>last_weather.txt</code>. PNG snapshots go to your Pictures folder only when you click SAVE PNG.</li>
           <li><strong>No telemetry:</strong> nothing is uploaded except the weather requests above.</li>
-          <li><strong>This site:</strong> the pages are static. The site sets no cookies, runs no analytics and loads no scripts or fonts from other sites. The download files are served from this site.</li>
+          <li><strong>This site:</strong> the pages are static. The site sets no cookies, runs no analytics and loads no scripts or fonts from other sites.</li>
           <li><strong>Weather data:</strong> data and names belong to Weather Underground and The Weather Company. This is an unofficial project.</li>
         </ul>
       </div>
