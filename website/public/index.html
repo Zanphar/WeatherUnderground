@@ -20,6 +20,7 @@
       Menu
     </button>
     <nav id="site-nav">
+      <a href="app.html">Web app</a>
       <a href="#downloads">Downloads</a>
       <a href="#features">Features</a>
       <a href="#screens">Screenshots</a>
@@ -46,7 +47,8 @@
           extra frameworks and no runtime files.
         </p>
         <div class="cta">
-          <a class="btn primary" href="#downloads">Download for your system</a>
+          <a class="btn primary" href="app.html">Open the web app</a>
+          <a class="btn ghost" href="#downloads">Download for your system</a>
           <a class="btn ghost" href="changes.html">What's new in 1.1.0</a>
         </div>
       </div>
@@ -116,6 +118,10 @@
         <div class="card">
           <h3>About panel</h3>
           <p>The info button shows the version, the license and the change list, with a link to this site.</p>
+        </div>
+        <div class="card">
+          <h3>Web version</h3>
+          <p>The same dashboard runs in your browser at <a href="app.html">this site's web app page</a>: live conditions, alerts, hourly and 7-day outlook, saved places and an auto-refresh timer.</p>
         </div>
         <div class="card">
           <h3>Weather-aware colours</h3>
@@ -191,13 +197,6 @@
           <a class="btn secondary" href="https://github.com/Zanphar/WeatherUnderground">Source on GitHub</a>
         </div>
       </div>
-      <p class="pkg">
-        Package files for package managers are in the repository under
-        <code>packaging/</code>: a WinGet manifest set for Windows, a Homebrew
-        formula for macOS and Linux, and the Debian control files for the
-        <code>.deb</code>. They are ready to submit to the WinGet repository
-        and a Homebrew tap.
-      </p>
     </div>
   </section>
 
@@ -319,6 +318,7 @@ ctest -LE live --output-on-failure</pre>
           <li><strong>Local files:</strong> settings stay on your computer: <code>last_location.txt</code>, <code>units.txt</code>, <code>window.txt</code>, <code>places.txt</code> and the offline cache <code>last_weather.txt</code>. PNG snapshots go to your Pictures folder only when you click SAVE PNG.</li>
           <li><strong>No telemetry:</strong> nothing is uploaded except the weather requests above.</li>
           <li><strong>This site:</strong> the pages are static. The site sets no cookies, runs no analytics and loads no scripts or fonts from other sites. The download files are served from this site.</li>
+          <li><strong>Web app:</strong> the browser page stores your last place, saved places, units and refresh choice in your own browser only. It asks this site's server for weather data, and the server sends only the place and coordinates you pick to Weather Underground. No account or login is needed.</li>
           <li><strong>Weather data:</strong> data and names belong to Weather Underground and The Weather Company. This is an unofficial project.</li>
         </ul>
       </div>

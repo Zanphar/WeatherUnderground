@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeatherUnderground Web — live weather dashboard in your browser</title>
+  <meta name="description" content="The WeatherUnderground dashboard in your browser. Live Weather Underground conditions, hourly trend, 7-day outlook, severe-weather alerts and saved places. No account needed.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="bar wrap-wide">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="">
+      <span class="brandname">WeatherUnderground</span>
+      <span class="webtag">Web</span>
+    </a>
+    <div class="controls">
+      <div class="searchwrap">
+        <svg class="searchicon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2 L20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="text" placeholder="Search city or postcode" autocomplete="off" spellcheck="false" role="combobox" aria-label="Search city or postcode" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+        <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+      </div>
+      <div class="units" role="group" aria-label="Units">
+        <button id="unitF" type="button" aria-pressed="false">°F</button>
+        <button id="unitC" type="button" aria-pressed="false">°C</button>
+      </div>
+      <button id="refresh" class="iconbtn" type="button" title="Refresh now" aria-label="Refresh now">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 4.5V7.5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="placesbar">
+    <div class="wrap-wide">
+      <span class="plabel">Saved places</span>
+      <div id="places" class="chips"></div>
+      <button id="saveplace" class="chipbtn" type="button">+ Save current place</button>
+      <label class="interval">Auto-refresh
+        <select id="interval">
+          <option value="5">5 minutes</option>
+          <option value="10">10 minutes</option>
+          <option value="15">15 minutes</option>
+          <option value="30">30 minutes</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+
+<main class="wrap-wide">
+  <div id="banner" class="banner" hidden>
+    <button id="bannerbtn" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 L21.5 20 H2.5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5 V14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>
+      <span id="bannertext"></span>
+      <span class="banner-right" id="bannercount"></span>
+    </button>
+  </div>
+
+  <div id="loading" class="state">
+    <div class="spinner" aria-hidden="true"></div>
+    <h2>Reading the sky</h2>
+    <p id="loadingtext">Fetching live conditions…</p>
+  </div>
+
+  <div id="error" class="state" hidden>
+    <h2>Weather is not available</h2>
+    <p id="errortext"></p>
+    <button id="retry" class="btn primary" type="button">Try again</button>
+  </div>
+
+  <div id="dash" hidden>
+    <article id="hero" class="card hero">
+      <div class="hero-top">
+        <div>
+          <h1 id="placename"></h1>
+          <p id="placecontext" class="context"></p>
+        </div>
+        <span id="phrase" class="phrase"></span>
+      </div>
+      <div class="hero-main">
+        <div>
+          <div id="temp" class="temp"></div>
+          <div id="feels" class="feels"></div>
+        </div>
+        <div id="heroicon" class="heroicon"></div>
+      </div>
+      <div class="hero-foot">
+        <span id="highlow"></span>
+        <span id="updated"></span>
+      </div>
+    </article>
+
+    <section class="card">
+      <h3>Hourly trend <span class="h3sub">Next 12 hours</span></h3>
+      <div id="hourly" class="hourly"></div>
+    </section>
+
+    <section class="card">
+      <h3>7-day outlook</h3>
+      <div id="daily" class="daily"></div>
+    </section>
+
+    <div class="row3">
+      <section class="card">
+        <h3>Wind</h3>
+        <div id="wind" class="wind"></div>
+      </section>
+      <section class="card">
+        <h3>Air and comfort</h3>
+        <dl id="comfort" class="facts"></dl>
+      </section>
+      <section class="card">
+        <h3>Sun and moon</h3>
+        <dl id="sun" class="facts"></dl>
+      </section>
+    </div>
+  </div>
+</main>
+
+<dialog id="alertdlg" class="alertdlg" aria-labelledby="alerttitle">
+  <div class="dlghead">
+    <h2 id="alerttitle">Weather alerts</h2>
+    <button id="alertclose" class="iconbtn" type="button" aria-label="Close alerts">✕</button>
+  </div>
+  <div id="alertlist" class="alertlist"></div>
+</dialog>
+
+<div id="toast" class="toast" hidden role="status"></div>
+
+<footer class="appfoot">
+  <div class="wrap-wide">
+    <span>Unofficial project. Weather data belongs to Weather Underground and The Weather Company.</span>
+    <span><a href="index.html">Desktop app and downloads</a> · <a href="LICENSE.txt">License</a> · <a href="https://www.wunderground.com/">Weather Underground</a></span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

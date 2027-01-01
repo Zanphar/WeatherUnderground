@@ -182,7 +182,6 @@ h3 { font-size: 1.1rem; margin: 0 0 6px; }
   border-color: var(--line);
 }
 .dl .btn.secondary:hover { background: var(--panel-2); color: var(--text); }
-.pkg { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
 .source {
   display: flex;
   flex-wrap: wrap;
