@@ -202,7 +202,12 @@ they do, update the URLs in `src/weather_api.cpp`.
 
 GitHub Actions (`.github/workflows/build.yml`) builds and tests Windows,
 Linux and macOS on every push. On a tag such as `v1.1.0` it creates a GitHub
-release with the three archives and the `.deb`.
+release with the three archives and the `.deb`. Those release files are the
+same files as the website downloads, and the SHA-256 values in the WinGet
+manifests and the Homebrew formula match them.
+
+Found a bug or made a fix? Open an issue or a pull request at
+<https://github.com/Zanphar/WeatherUnderground/issues>.
 
 Package files for package managers are in `packaging/`:
 
@@ -259,6 +264,10 @@ runs there too, and needs network access.
 
 ## Verification
 
+- **Pipeline 1.1.0:** the GitHub Actions run for tag `v1.1.0` passed all four
+  jobs (`windows`, `linux`, `macos`, `release`). The four release assets have
+  the same sizes and SHA-256 values as the website downloads, the WinGet
+  installer manifest and the Homebrew formula.
 - **Version 1.1.0:** built and tested on all three systems. Windows 11
   (MinGW-w64 g++ 16): build OK, `WeatherParseTests` 81/81, `WeatherLiveCheck`
   7/7. Linux (Ubuntu under WSLg, g++ 16): build OK, parser 81/81, live 7/7.
