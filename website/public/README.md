@@ -37,16 +37,19 @@ key setup, proxy or extra service is needed.
 
 The build writes every compiled program to `bin/<system>` at the project root:
 `bin/windows`, `bin/linux` and `bin/macos`. Each folder holds the app and the two
-test programs. The `bin/windows` folder also holds the three MinGW runtime DLLs
-(`libgcc_s_seh-1.dll`, `libstdc++-6.dll`, `libwinpthread-1.dll`), so the Windows
-programs run without MinGW on PATH.
+test programs. A MinGW build on Windows also copies the three MinGW runtime DLLs
+(`libgcc_s_seh-1.dll`, `libstdc++-6.dll`, `libwinpthread-1.dll`) into
+`bin/windows`, so the programs run without MinGW on PATH. The Windows release
+archive is built with MSVC and links the runtime statically, so it needs no
+extra DLLs.
 
-Ready-made archives of these folders are also in `bin/`:
+Ready-made archives are attached to each tagged release on the GitHub releases
+page. Copies of the 1.1.0 files are also in `bin/` and on the download page:
 
-- `bin/WeatherUnderground-windows.zip`: `WeatherUnderground.exe`, `WeatherParseTests.exe`, `WeatherLiveCheck.exe`, and the three MinGW DLLs.
-- `bin/WeatherUnderground-linux.tar.gz`: `WeatherUnderground`, `WeatherParseTests`, and `WeatherLiveCheck`.
-- `bin/WeatherUnderground-macos.zip`: `WeatherUnderground.app` (universal: Intel and Apple Silicon, with its icon and `Info.plist`), `WeatherParseTests`, and `WeatherLiveCheck`. The app keeps its executable permission.
-- `bin/WeatherUnderground-linux.deb`: the Linux app as a Debian package (x64) with a menu entry, icon and the license text. It installs `/usr/bin/weatherunderground`.
+- `WeatherUnderground-windows.zip`: `WeatherUnderground.exe`, `WeatherParseTests.exe` and `WeatherLiveCheck.exe` (x64, no DLLs needed).
+- `WeatherUnderground-linux.tar.gz`: `WeatherUnderground`, `WeatherParseTests`, and `WeatherLiveCheck`.
+- `WeatherUnderground-macos.zip`: `WeatherUnderground.app` (universal: Intel and Apple Silicon, with its icon and `Info.plist`), `WeatherParseTests`, and `WeatherLiveCheck`. The app keeps its executable permission.
+- `WeatherUnderground-linux.deb`: the Linux app as a Debian package (x64) with a menu entry, icon and the license text. It installs `/usr/bin/weatherunderground`.
 
 Extract an archive to any folder you like and run the program from there.
 
