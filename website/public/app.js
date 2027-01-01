@@ -2,11 +2,12 @@
 (function () {
   "use strict";
 
-  // When the page is opened from a file on this computer, it cannot reach
-  // /api on the same origin. Call the hosted site instead.
-  var API_ORIGIN = (window.location.protocol === "http:" || window.location.protocol === "https:")
-    ? ""
-    : "https://weatherunderground-ni2iyv.freebuff.site";
+  // The hosted site and its preview serve /api on the same origin. A copy
+  // opened from a file or from another web server calls the hosted API.
+  var HOSTED_ORIGIN = "https://weatherunderground-ni2iyv.freebuff.site";
+  var onHostedSite = (window.location.protocol === "http:" || window.location.protocol === "https:")
+    && /(^|\.)freebuff\.site$/.test(window.location.hostname);
+  var API_ORIGIN = onHostedSite ? "" : HOSTED_ORIGIN;
 
   var MAX_PLACES = 8;
   var STORE_PLACE = "wu.place";
