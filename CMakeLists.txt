@@ -7,10 +7,15 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Compiler warning flags. MSVC uses /W3 and /utf-8, GCC and Clang use -Wall -Wextra.
 # Source files hold UTF-8 text (for example the degree sign).
-if(MSVC)
-    add_compile_options(/utf-8)
-endif()
+function(wu_warning_flags target)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W3 /utf-8)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra)
+    endif()
+endfunction()
 
 # All compiled programs for every system go into bin/<system> at the project
 # root: bin/windows, bin/linux or bin/macos.
@@ -43,7 +48,7 @@ if(WIN32)
         src/net_win32.cpp
         "${CMAKE_BINARY_DIR}/weatherunderground.rc"
     )
-    target_compile_options(WeatherUnderground PRIVATE -Wall -Wextra)
+    wu_warning_flags(WeatherUnderground)
     if(MINGW)
         target_link_options(WeatherUnderground PRIVATE -municode)
     endif()
@@ -68,7 +73,7 @@ elseif(APPLE)
         OBJCXX_STANDARD 17
         OBJCXX_STANDARD_REQUIRED ON
     )
-    target_compile_options(WeatherUnderground PRIVATE -Wall -Wextra)
+    wu_warning_flags(WeatherUnderground)
     set_source_files_properties(src/platform_macos.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
     target_link_libraries(WeatherUnderground PRIVATE "-framework Cocoa" "-framework Foundation" "-framework CoreGraphics")
 else()
@@ -78,7 +83,7 @@ else()
         ${WEATHERUNDERGROUND_CORE}
         src/platform_linux.cpp
     )
-    target_compile_options(WeatherUnderground PRIVATE -Wall -Wextra)
+    wu_warning_flags(WeatherUnderground)
     target_include_directories(WeatherUnderground PRIVATE ${X11_INCLUDE_DIR})
     target_link_libraries(WeatherUnderground PRIVATE ${X11_LIBRARIES} CURL::libcurl)
 endif()
@@ -106,7 +111,7 @@ if(WEATHERUNDERGROUND_TESTS)
         tests/mock_http.cpp
     )
     target_include_directories(WeatherParseTests PRIVATE src tests)
-    target_compile_options(WeatherParseTests PRIVATE -Wall -Wextra)
+    wu_warning_flags(WeatherParseTests)
     target_compile_definitions(WeatherParseTests PRIVATE
         "WU_SAMPLE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/tests/samples\"")
     set_target_properties(WeatherParseTests PROPERTIES
@@ -121,7 +126,7 @@ if(WEATHERUNDERGROUND_TESTS)
         tests/test_live.cpp
     )
     target_include_directories(WeatherLiveCheck PRIVATE src tests)
-    target_compile_options(WeatherLiveCheck PRIVATE -Wall -Wextra)
+    wu_warning_flags(WeatherLiveCheck)
     if(WIN32)
         target_sources(WeatherLiveCheck PRIVATE src/net_win32.cpp)
         target_link_libraries(WeatherLiveCheck PRIVATE winhttp shell32 ole32)
