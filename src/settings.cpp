@@ -132,6 +132,8 @@ namespace {
 
 fs::path units_file() { return settings_directory() / "units.txt"; }
 
+fs::path refresh_file() { return settings_directory() / "refresh.txt"; }
+
 fs::path window_file() { return settings_directory() / "window.txt"; }
 
 fs::path places_file() { return settings_directory() / "places.txt"; }
@@ -190,6 +192,33 @@ bool load_units(bool& out) {
     if (line == "C") { out = true; return true; }
     if (line == "F") { out = false; return true; }
     return false;
+}
+
+namespace {
+
+bool refresh_minutes_valid(int minutes) {
+    return minutes == 5 || minutes == 10 || minutes == 15 || minutes == 30;
+}
+
+}  // namespace
+
+bool save_refresh_minutes(int minutes) {
+    if (!refresh_minutes_valid(minutes)) return false;
+    std::ofstream file(refresh_file(), std::ios::binary | std::ios::trunc);
+    if (!file) return false;
+    file << minutes << '\n';
+    return file.good();
+}
+
+bool load_refresh_minutes(int& out) {
+    std::ifstream file(refresh_file(), std::ios::binary);
+    if (!file) return false;
+    std::string line;
+    if (!std::getline(file, line)) return false;
+    int minutes = 0;
+    if (!parse_int(strip_cr(line), minutes) || !refresh_minutes_valid(minutes)) return false;
+    out = minutes;
+    return true;
 }
 
 bool save_window_rect(int x, int y, int width, int height) {

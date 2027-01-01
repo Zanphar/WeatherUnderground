@@ -20,6 +20,9 @@
 - **About panel.** A new info button at the far right of the top bar opens a
   panel with the version, copyright, license summary and the change list, plus
   an OPEN WEBSITE button.
+- **Auto-refresh choice.** The About panel has four chips (5, 10, 15 and 30
+  MIN) to set the timer interval. The default is 10 minutes. The choice is kept
+  in `refresh.txt` in the settings folder.
 - **More robust data fetch.** The app tries several places on the Weather
   Underground page for the public data key, and retries once with a fresh key
   when the data request is refused. When the page no longer shows a key and

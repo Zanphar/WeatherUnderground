@@ -18,6 +18,11 @@ bool load_last_location(Location& out);
 bool save_units(bool metric);
 bool load_units(bool& out);
 
+// Minutes between automatic refreshes. 5, 10, 15 and 30 are valid.
+constexpr int kRefreshMinutesDefault = 10;
+bool save_refresh_minutes(int minutes);
+bool load_refresh_minutes(int& out);
+
 // Store and read the window frame in screen pixels: x, y, width, height.
 bool save_window_rect(int x, int y, int width, int height);
 bool load_window_rect(int& x, int& y, int& width, int& height);

@@ -27,6 +27,7 @@ dashboard everywhere.
 - **°F / °C** switch. The default follows the country of the place you open.
 - **Tray and menu bar**: on Windows the tray icon tooltip shows the current temperature; click it to show the window and right-click for Show and Exit. On macOS a menu-bar item shows the temperature with a Show and Quit menu. The app refreshes on a timer.
 - **About panel**: the info button at the far right of the top bar shows the version, copyright, license summary and change list, with an OPEN WEBSITE button.
+- **Auto-refresh**: the About panel has chips for 5, 10, 15 or 30 minutes. The default is 10 minutes, and the choice comes back on the next start.
 - **Save PNG** writes a 1800 × 1200 snapshot to your Pictures folder.
 - Weather-aware colours: clear day, clear night, cloud, rain, snow, storm, fog and wind each get their own scene.
 
@@ -84,6 +85,7 @@ the search box, or use these controls:
 | Hover an hour | Move the pointer over the hourly chart |
 | Read alerts | Click the warning banner under the top bar; `Esc` or a click outside closes the panel |
 | About panel | Info button at the far right of the top bar; `Esc`, CLOSE or a click outside closes it |
+| Set auto-refresh | Chips in the About panel: `5 MIN`, `10 MIN`, `15 MIN` or `30 MIN` |
 | Open Weather Underground | Click the WeatherUnderground logo |
 
 Snapshots are written as `weatherunderground-<place>-<date>-<time>.png` in your

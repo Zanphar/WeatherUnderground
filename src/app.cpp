@@ -179,8 +179,11 @@ enum class Phase { Loading, Loaded, Error };
 enum class HitKind {
     Brand, Places, PlacePanel, PlaceAdd, PlaceRow, PlaceRemove, Search, ClearSearch,
     UnitF, UnitC, Refresh, Snapshot, Suggestion, Retry,
-    About, AboutPanel, AboutSite, AboutClose, Alerts, AlertPanel
+    About, AboutPanel, AboutSite, AboutClose, Alerts, AlertPanel, RefreshOption
 };
+
+// Choices in the About panel, in minutes.
+constexpr int kRefreshChoices[] = {5, 10, 15, 30};
 
 // Keyboard focus on the top-bar buttons. The search box uses search_focused.
 enum class Focus { None, UnitF, UnitC, Places, Refresh, Snapshot };
@@ -238,8 +241,9 @@ struct App::Impl {
     long long latest_suggest_gen = 0;
 
     // Refresh the current place in the background at this interval.
-    static constexpr double kAutoRefreshSeconds = 600.0;
-    double next_auto_refresh = kAutoRefreshSeconds;
+    int refresh_minutes = kRefreshMinutesDefault;
+    double auto_refresh_seconds() const { return refresh_minutes * 60.0; }
+    double next_auto_refresh = auto_refresh_seconds();
 
     // ---- UI state ---------------------------------------------------------
     Phase phase = Phase::Loading;
@@ -291,6 +295,7 @@ struct App::Impl {
     std::vector<Hit> hits;
     Rect brand_rect, places_rect, search_rect, unit_rect, snap_rect, refresh_rect, about_rect;
     Rect about_panel_rect, about_site_rect, about_close_rect, alerts_panel_rect, alert_banner_rect;
+    Rect refresh_chip_rects[4];
     Rect chart_rect;
     std::vector<double> chart_xs;
 
@@ -387,7 +392,7 @@ struct App::Impl {
             const bool was_background = background_load;
             refreshing = false;
             background_load = false;
-            next_auto_refresh = clock + kAutoRefreshSeconds;
+            next_auto_refresh = clock + auto_refresh_seconds();
             if (in.weather.ok) {
                 data = std::move(in.weather.data);
                 current_location = data.location;
@@ -438,6 +443,8 @@ struct App::Impl {
         bool saved_metric = false;
         const bool have_units = load_units(saved_metric);
         if (have_units) metric = saved_metric;
+        load_refresh_minutes(refresh_minutes);
+        next_auto_refresh = auto_refresh_seconds();
         load_places(saved_places);
         Location saved;
         // A saved unit choice wins over the country default on the first load.
@@ -449,6 +456,14 @@ struct App::Impl {
         if (metric == value) return;
         metric = value;
         save_units(metric);
+    }
+
+    void set_refresh_minutes(int minutes) {
+        if (minutes == refresh_minutes) return;
+        refresh_minutes = minutes;
+        save_refresh_minutes(refresh_minutes);
+        next_auto_refresh = clock + auto_refresh_seconds();
+        show_toast("AUTO-REFRESH EVERY " + std::to_string(minutes) + " MINUTES");
     }
 
     void leave_search(bool keep_query) {
@@ -823,6 +838,7 @@ struct App::Impl {
             if (hit) {
                 if (hit->kind == HitKind::AboutClose) { about_open = false; return true; }
                 if (hit->kind == HitKind::AboutSite) { open_in_browser("https://weatherunderground-ni2iyv.freebuff.site"); return true; }
+                if (hit->kind == HitKind::RefreshOption) { set_refresh_minutes(hit->index); return true; }
                 if (hit->kind == HitKind::AboutPanel) return true;
             }
             about_open = false;
@@ -912,6 +928,7 @@ struct App::Impl {
                 case HitKind::AboutSite:
                 case HitKind::AboutClose:
                 case HitKind::AlertPanel:
+                case HitKind::RefreshOption:
                     return true;
             }
         }
@@ -2270,7 +2287,7 @@ struct App::Impl {
         const char* kVersion = "1.1.0";
         const char* kDate = "JANUARY 1, 2027";
         double pw = std::min(640.0, W - 52.0);
-        double ph = std::min(430.0, H - 32.0);
+        double ph = std::min(474.0, H - 32.0);
         double px = (W - pw) * 0.5;
         double py = std::max(16.0, (H - ph) * 0.5);
         Rect panel{px, py, pw, ph};
@@ -2325,6 +2342,25 @@ struct App::Impl {
         c.text(px + 28.0, y, "Copyright (c) 2026-2027 Charles McDonald. All rights reserved.", 10.4, white_a(0.85f), 2.0, 0.04, 0);
         y += 17.0;
         c.text(px + 28.0, y, "Free to use, change and share with the notice kept. No warranty.", 10.4, white_a(0.68f), 2.0, 0.04, 0);
+
+        // Auto-refresh interval: one chip per choice.
+        y += 18.0;
+        c.text(px + 28.0, y + 8.0, "AUTO-REFRESH EVERY", 10.2, hex_color(0xFFD67A, 0.98f), 1.9, 0.10, 0);
+        y += 26.0;
+        for (int i = 0; i < 4; ++i) {
+            Rect chip{px + 28.0 + i * 84.0, y, 76.0, 34.0};
+            refresh_chip_rects[i] = chip;
+            if (interactive) hits.push_back(Hit{chip, HitKind::RefreshOption, kRefreshChoices[i]});
+            const bool on = refresh_minutes == kRefreshChoices[i];
+            const bool hov = interactive && over(chip);
+            c.fill_round_rect(chip.x, chip.y, chip.w, chip.h, 10.0,
+                              on ? hex_color(0x7A7CFF, 0.96f) : white_a(hov ? 0.115f : 0.052f));
+            c.stroke_round_rect(chip.x, chip.y, chip.w, chip.h, 10.0, 1.1,
+                                on ? hex_color(0xBFC2FF, 0.70f) : white_a(0.10f));
+            Color ink = on ? white_a(1.0f) : white_a(hov ? 1.0f : 0.80f);
+            std::string label = std::to_string(kRefreshChoices[i]) + " MIN";
+            c.text(chip.x + chip.w * 0.5, chip.y + 21.8, label, 10.4, ink, 2.0, 0.08, 1);
+        }
 
         double by = py + ph - 62.0;
         Rect site{px + 28.0, by, 190.0, 40.0};
@@ -2441,7 +2477,7 @@ struct App::Impl {
         if (clock >= next_auto_refresh && has_data && phase == Phase::Loaded && !refreshing && !stale &&
             !search_focused && !suggestions_open && !places_open && trim_text(query_text).empty() &&
             !current_location.place_id.empty()) {
-            next_auto_refresh = clock + kAutoRefreshSeconds;
+            next_auto_refresh = clock + auto_refresh_seconds();
             refresh(true);
             need = true;
         }
