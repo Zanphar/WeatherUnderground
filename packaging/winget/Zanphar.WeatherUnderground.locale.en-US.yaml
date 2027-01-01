@@ -1,0 +1,18 @@
+PackageIdentifier: Zanphar.WeatherUnderground
+PackageVersion: 1.1.0
+PackageLocale: en-US
+Publisher: Charles McDonald
+PublisherUrl: https://github.com/Zanphar/WeatherUnderground
+PackageName: WeatherUnderground
+PackageUrl: https://weatherunderground-ni2iyv.freebuff.site
+License: BSD-3-Clause
+LicenseUrl: https://github.com/Zanphar/WeatherUnderground/blob/main/LICENSE
+Copyright: Copyright (c) 2026-2027 Charles McDonald. All rights reserved.
+ShortDescription: Native weather dashboard with live Weather Underground data
+Description: A self-contained C++17 weather dashboard for Windows, macOS and Linux. Shows current conditions, an hourly trend, a 7-day outlook, wind, air and comfort, sun and moon, severe-weather alerts and saved places. This is an unofficial project. It is not affiliated with Weather Underground.
+Tags:
+  - weather
+  - wunderground
+  - dashboard
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

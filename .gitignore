@@ -1,0 +1,13 @@
+# build output and scratch files
+/build/
+/build-*/
+/.scratch/
+*.o
+*.exe
+
+# compiled programs and archives (the build writes them; releases carry them)
+/bin/
+
+# local site id (api deploy target) and app metadata
+/website/site-id.txt
+/.freebuff/

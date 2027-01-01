@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeatherUnderground — native C++ weather dashboard for Windows, macOS and Linux</title>
+  <meta name="description" content="A self-contained C++17 weather dashboard for Windows, macOS and Linux. Live Weather Underground data, severe-weather alerts and offline cache in a small native window. Free under the BSD 3-Clause license.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="">
+      WeatherUnderground
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+    <nav id="site-nav">
+      <a href="#downloads">Downloads</a>
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#faq">FAQ</a>
+      <a href="#privacy">Privacy</a>
+      <a href="changes">Changes</a>
+      <a href="#license">License</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Version 1.1.0 · BSD 3-Clause</span>
+        <h1>Your weather, in one small native window.</h1>
+        <p class="lead">
+          WeatherUnderground is a self-contained C++17 weather dashboard for
+          Windows, macOS and Linux. It shows live Weather Underground data on
+          one clear screen, with severe-weather alerts, an offline cache and
+          saved places. One small window per system, one shared renderer, no
+          extra frameworks and no runtime files.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#downloads">Download for your system</a>
+          <a class="btn ghost" href="changes">What's new in 1.1.0</a>
+        </div>
+      </div>
+      <div class="shot">
+        <img src="assets/screenshot.jpg" width="1200" height="800" alt="The WeatherUnderground dashboard showing live conditions for New York City">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="sub">All of this is drawn by one shared renderer, so the dashboard looks the same on every system.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Severe-weather alerts</h3>
+          <p>A warning banner at the top shows active government alerts for the place. Click it to read each event, its severity and its expiry time.</p>
+        </div>
+        <div class="card">
+          <h3>Live conditions</h3>
+          <p>Temperature, feels-like, condition text, high and low, and update time for your place.</p>
+        </div>
+        <div class="card">
+          <h3>Hourly trend</h3>
+          <p>The next 12 hours as a smooth temperature curve, with a rain-chance strip and hover detail.</p>
+        </div>
+        <div class="card">
+          <h3>7-day outlook</h3>
+          <p>Highs, lows, rain chance and a temperature-range bar for each day.</p>
+        </div>
+        <div class="card">
+          <h3>Wind compass</h3>
+          <p>Wind direction, speed and gusts on a small dial.</p>
+        </div>
+        <div class="card">
+          <h3>Air and comfort</h3>
+          <p>Humidity, dew point, visibility, pressure, UV index and cloud cover.</p>
+        </div>
+        <div class="card">
+          <h3>Sun and moon</h3>
+          <p>A sunrise and sunset arc that follows the local time, plus the moon phase.</p>
+        </div>
+        <div class="card">
+          <h3>City search</h3>
+          <p>Find cities, airports and postcodes. Suggestions show up while you type.</p>
+        </div>
+        <div class="card">
+          <h3>Works offline</h3>
+          <p>A failed load keeps the last good weather. The hero card shows the old time and a RETRY button.</p>
+        </div>
+        <div class="card">
+          <h3>Saved places</h3>
+          <p>Keep up to eight places. Save the current place, switch with one click, or remove a place.</p>
+        </div>
+        <div class="card">
+          <h3>Tray and menu bar</h3>
+          <p>On Windows the tray tooltip and on macOS the menu bar show the current temperature while the app runs. The app refreshes on a timer.</p>
+        </div>
+        <div class="card">
+          <h3>Remembers your setup</h3>
+          <p>The °F / °C choice, the window size, the window position and the last place come back on the next start.</p>
+        </div>
+        <div class="card">
+          <h3>Save PNG</h3>
+          <p>Write an 1800 × 1200 snapshot of the dashboard to your Pictures folder.</p>
+        </div>
+        <div class="card">
+          <h3>About panel</h3>
+          <p>The info button shows the version, the license and the change list, with a link to this site.</p>
+        </div>
+        <div class="card">
+          <h3>Weather-aware colours</h3>
+          <p>Clear day, clear night, cloud, rain, snow, storm, fog and wind each get their own scene.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <div class="wrap">
+      <h2>Downloads</h2>
+      <p class="sub">
+        Version 1.1.0, ready-made archives, one per system. Extract an archive
+        to any folder you like and run the program from there. Each archive
+        holds the app and the two test programs. No installer and no account
+        are needed.
+      </p>
+      <div class="downloads">
+
+        <div class="dl">
+          <div class="os">Windows</div>
+          <h3>Windows 10 / 11</h3>
+          <p class="req">64-bit (x64)</p>
+          <ul>
+            <li>WeatherUnderground.exe</li>
+            <li>WeatherParseTests.exe</li>
+            <li>WeatherLiveCheck.exe</li>
+            <li>libgcc_s_seh-1.dll</li>
+            <li>libstdc++-6.dll</li>
+            <li>libwinpthread-1.dll</li>
+          </ul>
+          <div class="meta">ZIP · 2.0 MB<br>SHA-256:<span class="hash">0fb978a447e18871c73fcca119779736e86a9ad638e43d967efd59fbb5b7a594</span></div>
+          <a class="btn primary" href="downloads/WeatherUnderground-windows.zip" download>Download ZIP</a>
+        </div>
+
+        <div class="dl">
+          <div class="os">Linux</div>
+          <h3>Linux</h3>
+          <p class="req">64-bit (x64) · needs libX11 and libcurl</p>
+          <ul>
+            <li>tar.gz: WeatherUnderground</li>
+            <li>tar.gz: WeatherParseTests</li>
+            <li>tar.gz: WeatherLiveCheck</li>
+            <li>.deb: menu entry and icon</li>
+          </ul>
+          <div class="meta">tar.gz · 355 KB<br>SHA-256:<span class="hash">97c6759fa5cacae9066e6bbb73e7c0c65573d9cde966c2bfac120915f1b6f77a</span></div>
+          <a class="btn primary" href="downloads/WeatherUnderground-linux.tar.gz" download>Download tar.gz</a>
+          <a class="btn secondary" href="downloads/WeatherUnderground-linux.deb" download>.deb package · 361 KB</a>
+        </div>
+
+        <div class="dl">
+          <div class="os">macOS</div>
+          <h3>macOS</h3>
+          <p class="req">10.15 or newer · universal (Intel + Apple Silicon)</p>
+          <ul>
+            <li>WeatherUnderground.app</li>
+            <li>WeatherParseTests</li>
+            <li>WeatherLiveCheck</li>
+          </ul>
+          <div class="meta">ZIP · 1.1 MB<br>SHA-256:<span class="hash">fdb23a8da2112caac76083c329e3a23bbc7859262d521eb54edd3993ac2a2b60</span></div>
+          <a class="btn primary" href="downloads/WeatherUnderground-macos.zip" download>Download ZIP</a>
+        </div>
+
+      </div>
+      <p class="pkg">
+        Package files for package managers are in the repository under
+        <code>packaging/</code>: a WinGet manifest set for Windows, a Homebrew
+        formula for macOS and Linux, and the Debian control files for the
+        <code>.deb</code>. They are ready to submit to the WinGet repository
+        and a Homebrew tap.
+      </p>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="sub">The same dashboard on every system. These views are a SAVE PNG export made in the app, for Los Angeles with active alerts.</p>
+      <div class="gallery">
+        <figure class="wide">
+          <img src="assets/gallery-full.jpg" width="1200" height="800" alt="Full WeatherUnderground dashboard for Los Angeles with an alert banner, current conditions, hourly trend, 7-day outlook, wind, air and sun cards">
+          <figcaption>The full dashboard for Los Angeles: alert banner, current conditions, hourly trend, 7-day outlook, wind, air and comfort, sun and moon.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/gallery-hero.jpg" width="650" height="500" alt="Close view of the red alert banner and the hero card for Los Angeles">
+          <figcaption>The alert banner and the hero card.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/gallery-trend.jpg" width="1090" height="430" alt="Close view of the hourly trend chart with the rain chance strip">
+          <figcaption>The hourly trend with the rain-chance strip.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/gallery-lower.jpg" width="1740" height="580" alt="Close view of the 7-day outlook, wind compass, air and comfort, and sun and moon cards">
+          <figcaption>The 7-day outlook, wind, air and comfort, and sun and moon.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <h2>Build from source</h2>
+      <p class="sub">
+        You need a C++17 compiler, CMake 3.16 or newer, and the system libraries
+        for your platform. The build downloads nothing. Every program goes into
+        <code>bin/&lt;system&gt;</code>. A GitHub Actions pipeline builds and
+        tests all three systems on every push.
+      </p>
+      <div class="two">
+        <div class="box">
+          <h3>Windows (MinGW-w64 + Ninja)</h3>
+<pre>cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+bin\windows\WeatherUnderground.exe</pre>
+          <p class="license-text">Uses only libraries that ship with Windows: WinHTTP, Win32 and GDI, and Shell APIs.</p>
+        </div>
+        <div class="box">
+          <h3>Linux</h3>
+<pre>sudo apt install build-essential cmake pkg-config \
+  libx11-dev libcurl4-openssl-dev
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+./bin/linux/WeatherUnderground</pre>
+          <p class="license-text">Uses X11 directly and HTTP through the system libcurl. A Wayland desktop works through XWayland.</p>
+        </div>
+        <div class="box">
+          <h3>macOS (universal app)</h3>
+<pre>brew install cmake
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
+cmake --build build
+open bin/macos/WeatherUnderground.app</pre>
+          <p class="license-text">Builds a normal <code>.app</code> bundle for Intel and Apple Silicon and uses only Cocoa, CoreGraphics and NSURLSession.</p>
+        </div>
+        <div class="box">
+          <h3>Tests</h3>
+<pre>ctest --output-on-failure
+ctest -LE live --output-on-failure</pre>
+          <p class="license-text"><code>WeatherParseTests</code> runs 81 checks on saved sample replies and needs no network. <code>WeatherLiveCheck</code> asks the real Weather Underground endpoints and needs network access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions and answers</h2>
+      <p class="sub">Short answers to the questions people ask first.</p>
+      <div class="faq">
+        <details open>
+          <summary>Do I need an account or an API key?</summary>
+          <p>No. The app reads the public data key from the Weather Underground home page. It needs no account, no API key setup, no proxy and no extra service.</p>
+        </details>
+        <details>
+          <summary>Does it work without internet?</summary>
+          <p>Partly. When a load fails, the app keeps the last good weather on screen with a LAST UPDATED note and a RETRY button. New searches and fresh data need a connection.</p>
+        </details>
+        <details>
+          <summary>How do I change the units?</summary>
+          <p>Click °F or °C in the top bar, or press Ctrl+U (Cmd+U on macOS). The default follows the country of the place you open.</p>
+        </details>
+        <details>
+          <summary>Where does it save my settings and snapshots?</summary>
+          <p>In a small folder on your own computer. On Windows: <code>%APPDATA%\WeatherUnderground</code>. On macOS: <code>~/Library/Application Support/WeatherUnderground</code>. On Linux: <code>~/.config/weatherunderground</code>. PNG snapshots go to your Pictures folder.</p>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes. The code is under the BSD 3-Clause license. You may use, change and share it, also in closed products, as long as you keep the copyright notice. It comes with no warranty.</p>
+        </details>
+        <details>
+          <summary>Is this an official Weather Underground app?</summary>
+          <p>No. It is an unofficial project. It is not affiliated with or endorsed by Weather Underground or The Weather Company. Weather data and names belong to their owners.</p>
+        </details>
+        <details>
+          <summary>Does the macOS app run on Apple Silicon?</summary>
+          <p>Yes. The 1.1.0 macOS ZIP holds one universal app that runs natively on Intel and Apple Silicon Macs, plus the two test programs.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Privacy</h2>
+      <p class="sub">What the app sends, where it saves files, and what this site does.</p>
+      <div class="box privacy">
+        <ul>
+          <li><strong>Network:</strong> the app connects only to <code>www.wunderground.com</code> (to read the public data key) and <code>api.weather.com</code> (place search, current conditions, hourly and daily forecast, and alerts).</li>
+          <li><strong>No tracking:</strong> the app has no account, no login, no analytics, no ads, no usage statistics and no crash reports. It sends no personal data.</li>
+          <li><strong>Local files:</strong> settings stay on your computer: <code>last_location.txt</code>, <code>units.txt</code>, <code>window.txt</code>, <code>places.txt</code> and the offline cache <code>last_weather.txt</code>. PNG snapshots go to your Pictures folder only when you click SAVE PNG.</li>
+          <li><strong>No telemetry:</strong> nothing is uploaded except the weather requests above.</li>
+          <li><strong>This site:</strong> the pages are static. The site sets no cookies, runs no analytics and loads no scripts or fonts from other sites. The download files are served from this site.</li>
+          <li><strong>Weather data:</strong> data and names belong to Weather Underground and The Weather Company. This is an unofficial project.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="changes">
+    <div class="wrap">
+      <h2>Changes</h2>
+      <p class="sub">Version 1.1.0 — 2027-01-01. The full list is in <a href="CHANGES.md">CHANGES.md</a>.</p>
+      <div class="box changes">
+        <h3>What's new in 1.1.0</h3>
+        <ul>
+          <li>Severe-weather alerts: a warning banner and a details panel with each event, its severity and expiry.</li>
+          <li>Current temperature in the Windows tray tooltip and the macOS menu bar, with the app's timed refresh.</li>
+          <li>About panel with version, license and change list.</li>
+          <li>More robust data fetch and clearer error messages when the Weather Underground page or data changes.</li>
+          <li>macOS app is now universal (Intel and Apple Silicon).</li>
+          <li>Linux <code>.deb</code> package, plus WinGet and Homebrew package files.</li>
+          <li>New tests for alerts, a reply with no alerts and a refused key (81 checks in total).</li>
+          <li>Website: phone menu button, FAQ, screenshot gallery, privacy note.</li>
+        </ul>
+        <h3>Version 1.0.0</h3>
+        <ul>
+          <li>Live conditions, hourly trend, 7-day outlook, wind compass, air and comfort, sun and moon, city search, offline cache, saved places, units and window memory, PNG export.</li>
+          <li>Native windows for Windows, Linux and macOS with one shared software renderer and no third-party frameworks.</li>
+          <li>Renamed from Wunderboard; the old last place is copied on first load.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="license">
+    <div class="wrap">
+      <h2>License</h2>
+      <p class="sub">WeatherUnderground is free and open code under the BSD 3-Clause license. Read the full text in <a href="LICENSE.txt">LICENSE</a>.</p>
+      <div class="box license-text">
+        <p><strong>You may</strong> use, change and share the code, also inside closed products, for any purpose.</p>
+        <p><strong>You must</strong> keep the copyright notice, the list of conditions and the disclaimer in the source and in the documentation of your product. You may not use the author's name to promote your product without written permission.</p>
+        <p><strong>The code comes with no warranty.</strong> The copyright holder is not liable for any damage that comes from its use.</p>
+        <p>The license covers this project's own code only. Weather data and names belong to Weather Underground and The Weather Company. This is an unofficial project. It is not affiliated with or endorsed by Weather Underground or The Weather Company.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Copyright &copy; 2026-2027 Charles McDonald. All rights reserved.</span>
+    <span>
+      <a href="LICENSE.txt">License</a> ·
+      <a href="CHANGES.md">Changes</a> ·
+      <a href="https://www.wunderground.com/">Weather Underground</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("site-nav");
+  if (!btn || !nav) return;
+  btn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") {
+      nav.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

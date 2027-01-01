@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=WeatherUnderground
+Comment=Native weather dashboard with live Weather Underground data
+Exec=weatherunderground
+Icon=weatherunderground
+Terminal=false
+Categories=Utility;Weather;

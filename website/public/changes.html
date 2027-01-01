@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changes — WeatherUnderground</title>
+  <meta name="description" content="Change list for WeatherUnderground.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="assets/icon.png" alt="">
+      WeatherUnderground
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+    <nav id="site-nav">
+      <a href="/#downloads">Downloads</a>
+      <a href="/#features">Features</a>
+      <a href="/#screens">Screenshots</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="changes">Changes</a>
+      <a href="/#license">License</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Changes</h2>
+      <p class="sub">Full history of WeatherUnderground. This page matches <a href="CHANGES.md">CHANGES.md</a>.</p>
+
+      <div class="box changes">
+        <h3>1.1.0 — 2027-01-01</h3>
+
+        <p class="license-text">Severe-weather alerts, tray and menu-bar temperature, About panel, universal macOS app and packages.</p>
+
+        <h3>App</h3>
+        <ul>
+          <li>Severe-weather alerts: a warning banner under the top bar with the first event and the alert count. Click it for a details panel with each event, severity, headline, expiry and source. Red for Extreme and Severe, amber for Moderate and Minor. No banner when there are no alerts.</li>
+          <li>Alerts are kept in the offline cache.</li>
+          <li>Windows tray tooltip and macOS menu-bar item show the current temperature. Click the tray icon to show the window; right-click or use the menu for Show and Exit (Quit on macOS). The app refreshes on a timer.</li>
+          <li>About panel: the new info button at the far right of the top bar shows the version, copyright, license summary and change list, with an OPEN WEBSITE button.</li>
+          <li>More robust data fetch: the app tries several places on the Weather Underground page for the public key, retries once with a fresh key when a request is refused, and gives a clear message when the page or the reply format changes.</li>
+          <li>Alert and About panels are modal; <code>Esc</code> closes them first.</li>
+        </ul>
+
+        <h3>Platform support</h3>
+        <ul>
+          <li>macOS app and test programs are universal (Intel x86_64 and Apple Silicon arm64).</li>
+          <li>Linux <code>.deb</code> package with a menu entry and icon.</li>
+        </ul>
+
+        <h3>Build, tests and release</h3>
+        <ul>
+          <li>GitHub Actions pipeline builds and tests Windows, Linux and macOS on every push, packages the archives and the <code>.deb</code>, and creates a GitHub release on a version tag.</li>
+          <li>New parser tests for alerts, a reply with HTTP 204, a refused key and a home page with no key (81 checks in total). The live check now also asks the alerts endpoint (7 checks).</li>
+          <li>Package files in <code>packaging/</code>: WinGet manifests, Homebrew formula, and Debian control and desktop files.</li>
+        </ul>
+
+        <h3>Website</h3>
+        <ul>
+          <li>Version 1.1.0 downloads with updated SHA-256 hashes, the Linux <code>.deb</code> and the universal macOS app.</li>
+          <li>New: phone menu button, FAQ, screenshot gallery and privacy note.</li>
+          <li>Better contrast for small hash text and reduced-motion support.</li>
+        </ul>
+
+        <h3>1.0.0 — 2027-01-01</h3>
+        <p class="license-text">First public release. The code is released under the BSD 3-Clause license.</p>
+
+        <h3>App</h3>
+        <ul>
+          <li>Live Weather Underground conditions: temperature, feels-like, condition text, high and low, and update time.</li>
+          <li>Hourly trend for the next 12 hours, with a rain-chance strip and hover detail.</li>
+          <li>7-day outlook with highs, lows, rain chance and a temperature-range bar.</li>
+          <li>Wind compass with direction, speed and gusts.</li>
+          <li>Air and comfort card: humidity, dew point, visibility, pressure, UV index and cloud cover.</li>
+          <li>Sun and moon card: sunrise and sunset arc, and moon phase.</li>
+          <li>City search for cities, airports and postcodes, with live suggestions.</li>
+          <li>Offline fallback: a failed load keeps the last good weather, with a <code>LAST UPDATED</code> note and a <code>RETRY</code> button.</li>
+          <li>Saved places: up to eight places, with a count badge, a save button, a switch row and a remove cross.</li>
+          <li>The °F / °C choice, the window size and position, and the last place come back on the next start.</li>
+          <li><code>Save PNG</code> writes an 1800 × 1200 snapshot to the Pictures folder.</li>
+          <li>Weather-aware colours for clear day, clear night, cloud, rain, snow, storm, fog and wind.</li>
+          <li>Keyboard use: <code>Tab</code> moves focus, <code>Enter</code> or <code>Space</code> uses the focused button, <code>Esc</code> closes the places panel or clears the search.</li>
+        </ul>
+
+        <h3>Platform support</h3>
+        <ul>
+          <li>Windows 10 and 11: Win32 and GDI window, WinHTTP for HTTPS.</li>
+          <li>Linux: X11 window, libcurl for HTTPS. A Wayland desktop works through XWayland.</li>
+          <li>macOS 10.15 and newer: Cocoa window, CoreGraphics and NSURLSession, built as a normal <code>.app</code> bundle.</li>
+        </ul>
+
+        <h3>Build and tests</h3>
+        <ul>
+          <li>CMake build puts all programs in <code>bin/windows</code>, <code>bin/linux</code> or <code>bin/macos</code>.</li>
+          <li>No third-party frameworks: one shared C++17 core, a software renderer, an original stroke font and a built-in PNG writer.</li>
+          <li><code>WeatherParseTests</code> checks the JSON reader and the parsers on saved sample replies. <code>WeatherLiveCheck</code> checks the live endpoints.</li>
+          <li>Ready-made archives in <code>bin/</code>: <code>WeatherUnderground-windows.zip</code>, <code>WeatherUnderground-linux.tar.gz</code> and <code>WeatherUnderground-macos.zip</code>.</li>
+        </ul>
+
+        <h3>Rename</h3>
+        <ul>
+          <li>The app was called Wunderboard before. On first load it copies <code>last_location.txt</code> from the old settings folder and keeps the old file.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Copyright &copy; 2026-2027 Charles McDonald. All rights reserved.</span>
+    <span>
+      <a href="/">Home</a> ·
+      <a href="LICENSE.txt">License</a> ·
+      <a href="CHANGES.md">Changes</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("site-nav");
+  if (!btn || !nav) return;
+  btn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Created with win-get manifest schema 1.6.0
+# To submit: copy this folder to manifests/z/Zanphar/WeatherUnderground/1.1.0
+# in a fork of microsoft/winget-pkgs and open a pull request.
+PackageIdentifier: Zanphar.WeatherUnderground
+PackageVersion: 1.1.0
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.6.0

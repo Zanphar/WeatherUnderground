@@ -1,0 +1,12 @@
+Package: weatherunderground
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: amd64
+Depends: libx11-6, libcurl4 | libcurl4t64, libstdc++6
+Maintainer: Charles McDonald <BoredOutkast@yahoo.com>
+Homepage: https://github.com/Zanphar/WeatherUnderground
+Description: Native weather dashboard with live Weather Underground data
+ A self-contained C++17 weather dashboard for Linux.
+ Shows current conditions, an hourly trend, a 7-day outlook, wind,
+ air and comfort, sun and moon, severe-weather alerts and saved places.
