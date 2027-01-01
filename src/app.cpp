@@ -261,7 +261,7 @@ struct App::Impl {
     Location retry_location;
     std::string error_text;
     std::string retry_query;
-    std::string pending_name = "New York City";
+    std::string pending_name = "McAlester, OK";
     bool pending_auto_units = true;
     long long load_gen = 0;
 
@@ -449,7 +449,7 @@ struct App::Impl {
         Location saved;
         // A saved unit choice wins over the country default on the first load.
         if (load_last_location(saved)) begin_location(saved, !have_units);
-        else begin_query("New York City", !have_units);
+        else begin_query("74501", !have_units);
     }
 
     void set_metric(bool value) {

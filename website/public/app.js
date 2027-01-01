@@ -641,8 +641,8 @@
   }
 
   function startDefault() {
-    // No stored place yet: open New York City, like the desktop app.
-    fetch(API_ORIGIN + "/api/search?q=" + encodeURIComponent("New York City"), { headers: { "Accept": "application/json" } })
+    // No stored place yet: open McAlester, Oklahoma (postcode 74501), like the desktop app.
+    fetch(API_ORIGIN + "/api/search?q=" + encodeURIComponent("74501"), { headers: { "Accept": "application/json" } })
       .then(function (res) { return res.json().catch(function () { return { ok: false, error: "The weather service returned an unreadable reply. Try again." }; }); })
       .then(function (payload) {
         if (payload && payload.ok && payload.locations && payload.locations.length) {

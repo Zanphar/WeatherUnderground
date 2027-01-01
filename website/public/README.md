@@ -66,7 +66,8 @@ or:
 bin\windows\WeatherUnderground.exe
 ```
 
-The app opens on New York City and loads live conditions. Type a city name in
+On the first start the app opens on McAlester, Oklahoma (postcode 74501) and
+loads live conditions. Type a city name in
 the search box, or use these controls:
 
 | Action | Control |
