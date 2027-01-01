@@ -183,6 +183,27 @@ h3 { font-size: 1.1rem; margin: 0 0 6px; }
 }
 .dl .btn.secondary:hover { background: var(--panel-2); color: var(--text); }
 .pkg { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
+.source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.source .info { flex: 1 1 320px; min-width: 0; }
+.source .os { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 4px; }
+.source h3 { font-size: 1.25rem; margin: 0 0 2px; }
+.source .req { color: var(--muted); font-size: 0.88rem; margin: 0 0 8px; }
+.source .meta { font-size: 0.85rem; color: var(--muted); }
+.source .meta .hash { display: inline; word-break: break-all; }
+.source .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.source .btn.secondary { background: rgba(255, 255, 255, 0.05); color: var(--text); border-color: var(--line); }
+.source .btn.secondary:hover { background: var(--panel-2); color: var(--text); }
 
 /* Boxes for build / changes / license */
 .box {
