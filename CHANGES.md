@@ -49,6 +49,8 @@
 - GitHub Actions pipeline (`.github/workflows/build.yml`) builds and tests
   Windows, Linux and macOS on every push, packages the archives and the
   `.deb`, and on a `v*` tag creates a GitHub release with the files.
+- The 1.1.0 source archives now include `website/public/index.zip`, the zip
+  of the public website files.
 - Package files in `packaging/`: WinGet manifests, a Homebrew formula for
   macOS and Linux, and the Debian control and desktop files.
 - Public repository with tagged releases (BSD 3-Clause).
